@@ -1,0 +1,9 @@
+version: 2
+
+sources:
+  - name: marketlens_raw
+    database: MARKETLENS_DEV
+    schema: RAW
+    tables:
+      - name: historical_prices
+        identifier: HISTORICAL_PRICES
