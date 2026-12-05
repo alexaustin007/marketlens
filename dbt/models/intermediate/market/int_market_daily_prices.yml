@@ -1,0 +1,30 @@
+version: 2
+
+unit_tests:
+  - name: keeps_latest_price_per_symbol_and_date
+    model: int_market_daily_prices
+    given:
+      - input: ref('stg_twelvedata_daily_prices')
+        rows:
+          - {symbol: JPM, trade_date: '2026-10-28', close_price: 340.00, loaded_at: '2026-10-29 12:00:00 +00:00', source_file: original.json}
+          - {symbol: JPM, trade_date: '2026-10-28', close_price: 341.25, loaded_at: '2026-10-30 12:00:00 +00:00', source_file: correction.json}
+          - {symbol: JPM, trade_date: '2026-10-29', close_price: 342.00, loaded_at: '2026-10-30 12:00:00 +00:00', source_file: correction.json}
+    expect:
+      rows:
+        - {symbol: JPM, trade_date: '2026-10-28', close_price: 341.25}
+        - {symbol: JPM, trade_date: '2026-10-29', close_price: 342.00}
+
+models:
+  - name: int_market_daily_prices
+    data_tests:
+      - unique:
+          name: unique_market_daily_prices_symbol_and_date
+          arguments:
+            column_name: "(symbol || '|' || to_char(trade_date, 'YYYY-MM-DD'))"
+    columns:
+      - name: symbol
+        data_tests:
+          - not_null
+      - name: trade_date
+        data_tests:
+          - not_null
