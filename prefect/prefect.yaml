@@ -1,0 +1,13 @@
+name: marketlens
+
+pull:
+  - prefect.deployments.steps.set_working_directory:
+      directory: "{{ $MARKETLENS_PROJECT_DIR }}"
+
+deployments:
+  - name: worker-dev
+    entrypoint: prefect/flows/jpm_daily_prices.py:jpm_daily_prices
+    work_pool:
+      name: marketlens-local
+      job_variables:
+        working_dir: "{{ $MARKETLENS_PROJECT_DIR }}"
