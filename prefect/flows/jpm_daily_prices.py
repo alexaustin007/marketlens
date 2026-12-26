@@ -19,7 +19,7 @@ def connect_to_snowflake():
     )
 
 
-@task(name="Load JPM prices")
+@task(name="Load JPM prices", retries=2, retry_delay_seconds=10)
 def load_jpm_prices() -> str:
     with connect_to_snowflake() as conn, conn.cursor() as cursor:
         cursor.execute("CALL MARKETLENS_DEV.RAW.LOAD_JPM_PRICES()")
