@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
     paths:
-      - snowflake/load_jpm_prices.sql
+      - snowflake/market_data/load_jpm_prices.sql
       - .github/workflows/deploy-snowflake.yml
   workflow_dispatch:
 

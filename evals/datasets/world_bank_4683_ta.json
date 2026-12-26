@@ -1,0 +1,12 @@
+{
+  "document": "world-bank-4683-ta",
+  "sha256": "19ed21e34d403f6db6664c72df9f41198c53eef09b46511c6504b4c0f216d67d",
+  "question": "What is the original amount of credit the Association agrees to extend to the Recipient, and in what unit is that amount expressed?",
+  "expected": {
+    "status": "FOUND",
+    "credit_amount": "107000000",
+    "credit_unit": "SDR",
+    "pdf_page": "2",
+    "source_clause": "a credit in an amount equivalent to one hundred and seven million Special Drawing Rights (SDR 107,000,000)"
+  }
+}
