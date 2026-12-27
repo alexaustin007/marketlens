@@ -11,3 +11,15 @@ deployments:
       name: marketlens-local
       job_variables:
         working_dir: "{{ $MARKETLENS_PROJECT_DIR }}"
+  - name: document-intelligence-dev
+    entrypoint: prefect/flows/document_intelligence.py:document_intelligence
+
+    parameters:
+      download_pdf: false
+
+    concurrency_limit: 1
+
+    work_pool:
+      name: marketlens-local
+      job_variables:
+        working_dir: "{{ $MARKETLENS_PROJECT_DIR }}"
