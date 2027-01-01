@@ -56,14 +56,12 @@ In the credit amount test, page 3 ranked first by similarity. Reading the top th
 
 The [evaluation example](evals/datasets/world_bank_4683_ta.json) records the verified amount, unit, page and source clause for comparison with later answers.
 
-### Asking from Claude (planned)
+### Ask a question in Claude
 
-A user will be able to ask in Claude, “How much credit does the World Bank agreement provide, and where does it say that?”
+In this example, a user asks how much credit the World Bank provided under the Tanzania financing agreement. Claude returns **107 million Special Drawing Rights (SDR)**, quotes the agreement and cites **PDF page 2**.
 
-Claude will use the Model Context Protocol (MCP) to call the same `ASK_DOCUMENT` procedure with the selected document’s path and the user’s question. Snowflake will search the saved pages and return the evidence. Claude will show the answer in the conversation, so the user can check the source without writing SQL.
+![Claude shows the Tanzania question, both Snowflake tool calls, the credit amount and the page 2 citation](docs/screenshots/claude-tanzania-answer.jpg)
 
-**Example response**
+The Snowflake connector gives Claude access to two tools through the Model Context Protocol (MCP). First, `list_documents` searches for “Tanzania” and returns the matching agreement’s path. Claude passes that path and the question to `ask_document`, which searches the saved pages. The user only needs to know the agreement’s name.
 
-> The agreement provides 107,000,000 SDR (Special Drawing Rights). See PDF page 2, section 2.01.
->
-> “a credit in an amount equivalent to one hundred and seven million Special Drawing Rights (SDR 107,000,000)”
+![Snowflake enabled in the Connectors menu of a Claude chat](docs/screenshots/claude-snowflake-connector.jpg)
