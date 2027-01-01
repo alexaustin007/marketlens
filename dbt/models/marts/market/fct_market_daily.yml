@@ -1,0 +1,16 @@
+version: 2
+
+models:
+  - name: fct_market_daily
+    data_tests:
+      - unique:
+          name: unique_fct_market_daily_symbol_and_date
+          arguments:
+            column_name: "(symbol || '|' || to_char(trade_date, 'YYYY-MM-DD'))"
+    columns:
+      - name: symbol
+        data_tests:
+          - not_null
+      - name: trade_date
+        data_tests:
+          - not_null
