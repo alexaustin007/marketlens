@@ -60,8 +60,6 @@ The [evaluation example](evals/datasets/world_bank_4683_ta.json) records the ver
 
 In this example, a user asks how much credit the World Bank provided under the Tanzania financing agreement. Claude returns **107 million Special Drawing Rights (SDR)**, quotes the agreement and cites **PDF page 2**.
 
-![Claude shows the Tanzania question, both Snowflake tool calls, the credit amount and the page 2 citation](docs/screenshots/claude-tanzania-answer.jpg)
-
 The Snowflake connector gives Claude access to two tools through the Model Context Protocol (MCP). First, `list_documents` searches for “Tanzania” and returns the matching agreement’s path. Claude passes that path and the question to `ask_document`, which searches the saved pages. The user only needs to know the agreement’s name.
 
-![Snowflake enabled in the Connectors menu of a Claude chat](docs/screenshots/claude-snowflake-connector.jpg)
+![Claude uses the Snowflake connector to find the Tanzania agreement and cites PDF page 2 for the 107 million SDR credit](docs/screenshots/claude-financial-document_intelligence.png)
